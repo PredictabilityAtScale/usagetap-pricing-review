@@ -1,0 +1,645 @@
+{
+  "format": "usagetap-episode-prep",
+  "schemaVersion": 1,
+  "preparedAt": "2026-10-13",
+  "scope": "Four public-page reviews; the remaining 26 companies are retained as not refreshed. No scores are prefilled.",
+  "cohortCaveat": "The project cohort is a reconstructed September 9 snapshot, not a verified census of YC companies.",
+  "records": [
+    {
+      "name": "Async",
+      "url": "https://www.withasync.com",
+      "pricingUrl": "https://www.withasync.com/pricing",
+      "route": "strategy",
+      "checkedAt": "2026-10-13",
+      "priority": 4,
+      "hook": "A free audit is not freemium.",
+      "observations": "Async offers a free AI audit. Its Business plan describes dedicated implementation and support, with a contact route; no dollar price or paid billing unit is published on that pricing page.",
+      "question": "Could an example package or implementation scope help a qualified buyer decide whether to book the call?",
+      "script": "Review the public offer for Async. Could an example package or implementation scope help a qualified buyer decide whether to book the call?",
+      "caveat": "Sales-led pricing is not evidence that the company is too early or has poor economics. The September snapshot described outcome pricing; the current pages reviewed do not establish that billing model.",
+      "labels": {
+        "pricingModel": "undisclosed",
+        "entryOffer": "audit",
+        "packaging": "single"
+      },
+      "sources": [
+        {
+          "label": "Business plan",
+          "url": "https://www.withasync.com/pricing"
+        },
+        {
+          "label": "Free audit and starting route",
+          "url": "https://www.withasync.com/help"
+        }
+      ]
+    },
+    {
+      "name": "Dock",
+      "url": "https://trydock.ai",
+      "pricingUrl": "https://trydock.ai/pricing",
+      "route": "pricing",
+      "checkedAt": "2026-10-13",
+      "priority": 2,
+      "hook": "The seat is human. The workload is not.",
+      "observations": "The pricing page lists $20, $100, and $200 per person per month with agent, business-credit, model-usage, and storage allowances. Billing help describes prepaid top-ups and agent packs; unfunded metered turns pause and offer payment.",
+      "question": "Can a buyer translate model-usage multiples and business credits into a predictable amount of work?",
+      "script": "Review the public offer for Dock. Can a buyer translate model-usage multiples and business credits into a predictable amount of work?",
+      "caveat": "Homepage and plan buttons say Join waitlist; FAQ claims open signup and a free month, while billing help describes a seven-day trial. Current access and trial terms are unresolved. Review advertised pricing; do not claim tested availability, margins, or implemented enforcement.",
+      "labels": {
+        "pricingModel": "hybrid",
+        "entryOffer": "waitlist",
+        "packaging": "tiers"
+      },
+      "sources": [
+        {
+          "label": "Current advertised plans",
+          "url": "https://trydock.ai/pricing"
+        },
+        {
+          "label": "Funding, top-ups, and pauses",
+          "url": "https://trydock.ai/help/whats-free-in-beta"
+        },
+        {
+          "label": "Conflicting access and trial claims",
+          "url": "https://trydock.ai/faq"
+        },
+        {
+          "label": "Homepage waitlist",
+          "url": "https://trydock.ai/"
+        }
+      ]
+    },
+    {
+      "name": "Almanac",
+      "url": "https://usealmanac.com",
+      "pricingUrl": "https://aisagely.com/launch-hn-almanac-yc-s26-ai-that-knows-your-company/",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 102,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://usealmanac.com"
+        }
+      ]
+    },
+    {
+      "name": "Conifer",
+      "url": "https://www.conifer.build",
+      "pricingUrl": "https://www.conifer.build/docs/setup/account/",
+      "route": "pricing",
+      "checkedAt": "2026-10-13",
+      "priority": 3,
+      "hook": "Prepaid does not automatically mean a fixed spending ceiling.",
+      "observations": "Conifer documents prepaid per-token cloud billing with no subscription. Its account guide says auto-recharge is on from the start and points buyers to monthly limits and per-key caps. Separate billing docs describe request cost ceilings and refusal before a model runs.",
+      "question": "Is the spending ceiling explicit and set, or can repeated auto-recharges keep funding more usage?",
+      "script": "Review the public offer for Conifer. Is the spending ceiling explicit and set, or can repeated auto-recharges keep funding more usage?",
+      "caveat": "Do not imply that caps were tested, that default exposure is unlimited, or that the gateway has no other revenue. This snapshot covers the documented cloud billing flow; local/BYOK routes differ.",
+      "labels": {
+        "pricingModel": "usage",
+        "entryOffer": "paid",
+        "packaging": "single"
+      },
+      "sources": [
+        {
+          "label": "Account and auto-recharge",
+          "url": "https://www.conifer.build/docs/setup/account/"
+        },
+        {
+          "label": "Token billing and request caps",
+          "url": "https://www.conifer.build/docs/cloud/billing/"
+        }
+      ]
+    },
+    {
+      "name": "Rindler",
+      "url": "https://maxxwell.dev",
+      "pricingUrl": "https://rindler.com/faq",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 104,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://maxxwell.dev"
+        }
+      ]
+    },
+    {
+      "name": "Dialogus",
+      "url": "https://www.dialoguslabs.com",
+      "pricingUrl": "https://www.dialoguslabs.com/help",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 105,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.dialoguslabs.com"
+        }
+      ]
+    },
+    {
+      "name": "Palette",
+      "url": "https://palettelabs.com",
+      "pricingUrl": "https://palettelabs.com/",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 106,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://palettelabs.com"
+        }
+      ]
+    },
+    {
+      "name": "CoArena",
+      "url": "https://coarena.ai",
+      "pricingUrl": "https://www.ycombinator.com/companies/coarena",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 107,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://coarena.ai"
+        }
+      ]
+    },
+    {
+      "name": "Peer",
+      "url": "https://www.peer-freight.com/",
+      "pricingUrl": "https://www.peer-freight.com/",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 108,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.peer-freight.com/"
+        }
+      ]
+    },
+    {
+      "name": "Operon",
+      "url": "https://www.operonsolutions.com/en",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 109,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.operonsolutions.com/en"
+        }
+      ]
+    },
+    {
+      "name": "6thSense",
+      "url": "https://6thsense.dev",
+      "pricingUrl": "https://6thsense.dev/product",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 110,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://6thsense.dev"
+        }
+      ]
+    },
+    {
+      "name": "Perceptron ML",
+      "url": "https://perceptronml.com",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 111,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://perceptronml.com"
+        }
+      ]
+    },
+    {
+      "name": "FlowManual",
+      "url": "https://flowmanual.com",
+      "pricingUrl": "https://flowmanual.com/pricing",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 112,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://flowmanual.com"
+        }
+      ]
+    },
+    {
+      "name": "Florin",
+      "url": "https://www.ycombinator.com/companies/florin",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 113,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.ycombinator.com/companies/florin"
+        }
+      ]
+    },
+    {
+      "name": "Whitespace",
+      "url": "https://www.whitespacehq.ai/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 114,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.whitespacehq.ai/"
+        }
+      ]
+    },
+    {
+      "name": "Insurf",
+      "url": "https://www.insurf.io/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 115,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.insurf.io/"
+        }
+      ]
+    },
+    {
+      "name": "Poth Labs",
+      "url": "https://pothlabs.com",
+      "pricingUrl": "https://pothlabs.com/pricing",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 116,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://pothlabs.com"
+        }
+      ]
+    },
+    {
+      "name": "Bloomy",
+      "url": "https://www.bloomylearning.com",
+      "pricingUrl": "https://www.bloomylearning.com/families/pricing",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 117,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.bloomylearning.com"
+        }
+      ]
+    },
+    {
+      "name": "Shepherd",
+      "url": "https://askshepherd.ai/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 118,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://askshepherd.ai/"
+        }
+      ]
+    },
+    {
+      "name": "Blueprints",
+      "url": "https://hoplite.sh",
+      "pricingUrl": "https://useblueprints.ai/",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 119,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://hoplite.sh"
+        }
+      ]
+    },
+    {
+      "name": "Pluto",
+      "url": "https://talentpluto.com",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 120,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://talentpluto.com"
+        }
+      ]
+    },
+    {
+      "name": "LATO",
+      "url": "https://www.latolabs.io/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 121,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://www.latolabs.io/"
+        }
+      ]
+    },
+    {
+      "name": "Cova",
+      "url": "https://cova.care/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 122,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://cova.care/"
+        }
+      ]
+    },
+    {
+      "name": "Experiential Labs",
+      "url": "https://experientiallabs.ai",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 123,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://experientiallabs.ai"
+        }
+      ]
+    },
+    {
+      "name": "Edviro",
+      "url": "https://edviroenergy.com",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 124,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://edviroenergy.com"
+        }
+      ]
+    },
+    {
+      "name": "Osseus",
+      "url": "https://osseus.ai/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 125,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://osseus.ai/"
+        }
+      ]
+    },
+    {
+      "name": "Petrarch",
+      "url": "https://petrarch.co/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 126,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://petrarch.co/"
+        }
+      ]
+    },
+    {
+      "name": "Levocred AI",
+      "url": "https://levocred.com",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 127,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://levocred.com"
+        }
+      ]
+    },
+    {
+      "name": "OpenTag",
+      "url": "https://www.tryopentag.com/",
+      "pricingUrl": "https://www.tryopentag.com/pricing",
+      "route": "pricing",
+      "checkedAt": "2026-10-13",
+      "priority": 1,
+      "hook": "Pay for the work, not every person who might ask.",
+      "observations": "OpenTag publishes a free-credit trial and monthly shared-credit packs. Its pricing FAQ says adding people does not increase the bill, and running out prompts a purchase without adding charges automatically.",
+      "question": "Do the example tasks make credit consumption understandable enough for a buyer to budget?",
+      "script": "Review the public offer for OpenTag. Do the example tasks make credit consumption understandable enough for a buyer to budget?",
+      "caveat": "These are public offer and policy statements, not a product test or verified margin calculation. Task counts are examples, not guaranteed capacity for every workload.",
+      "labels": {
+        "pricingModel": "usage",
+        "entryOffer": "trial",
+        "packaging": "tiers"
+      },
+      "sources": [
+        {
+          "label": "Credits, people, and billing boundary",
+          "url": "https://www.tryopentag.com/pricing"
+        }
+      ]
+    },
+    {
+      "name": "Magma",
+      "url": "https://magmahq.ai/",
+      "pricingUrl": "",
+      "route": "unreviewed",
+      "checkedAt": "",
+      "priority": 129,
+      "hook": "Refresh this company before recording.",
+      "observations": "Not refreshed in this pass. The working cohort is based on a September 9, 2026 research snapshot; its pricing and links may have changed.",
+      "question": "Is there a visible price, billing unit, or specific commercial choice worth discussing?",
+      "script": "",
+      "caveat": "Unreviewed does not mean too early, bad pricing, or no public pricing. Cohort membership beyond the attested names was reconstructed in the source document.",
+      "labels": {},
+      "sources": [
+        {
+          "label": "Website to check — not reviewed in this pass",
+          "url": "https://magmahq.ai/"
+        }
+      ]
+    }
+  ]
+}

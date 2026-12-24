@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "UsageTap Pricing Review",
+  "version": "1.2.1",
+  "description": "Local website queue, quick pricing scorecards, deeper economics reviews, and report exports.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "sidePanel"],
+  "background": {"service_worker": "background.mjs", "type": "module"},
+  "action": {"default_title": "Open UsageTap Pricing Review"},
+  "side_panel": {"default_path": "sidepanel.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'"}
+}

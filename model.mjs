@@ -49,6 +49,7 @@ export function mergeEpisodePrep(state,records) {
   for (const record of records) {
     let site = state.sites.find(s => s.url === record.url);
     if (!site) {site = newSite(record.name,record.url,record.pricingUrl);state.sites.push(site);added++;}
+    if(site.ycRank && record.checkedAt <= site.prep.checkedAt) continue;
     site.prep = record;
   }
   if (!state.selectedId) state.selectedId = state.sites[0]?.id || null;
@@ -181,6 +182,9 @@ export function validateBackup(input) {
     const site = newSite(String(raw.name || '').slice(0, 500), raw.url, raw.pricingUrl);
     if (typeof raw.id !== 'string' || !/^[\w-]{1,100}$/.test(raw.id) || ids.has(raw.id)) throw new Error('Invalid or duplicate company ID.');
     site.id = raw.id; ids.add(raw.id); site.createdAt = String(raw.createdAt || site.createdAt);
+    if(Number.isInteger(raw.ycRank)&&raw.ycRank>0&&raw.ycRank<=160)site.ycRank=raw.ycRank;
+    if(Number.isInteger(raw.position)&&raw.position>0)site.position=raw.position;
+    if(raw.previousBrief)site.previousBrief=validatePrepRecord(raw.previousBrief);
     if (raw.prep) site.prep = validatePrepRecord(raw.prep);
     for (const mode of Object.keys(RUBRICS)) {
       const from = raw.reviews?.[mode] || {}; const review = emptyReview();
@@ -206,6 +210,8 @@ export function validateBackup(input) {
     }
     clean.sites.push(site);
   }
+  if(['rank','manual','name','pending','added'].includes(state.order))clean.order=state.order;
+  if(typeof state.group==='string')clean.group=state.group;
   clean.selectedId = ids.has(state.selectedId) ? state.selectedId : clean.sites[0]?.id || null;
   return clean;
 }

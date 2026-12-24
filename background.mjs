@@ -1,6 +1,7 @@
 import {emptyState, mergeSites, validateBackup, normalizeUrl, upgradeState, cameraPrefill,validateEpisodePrep,mergeEpisodePrep,applyEpisodeLabels} from './model.mjs';
 import {RUBRICS, RUBRIC_VERSION, questionsFor} from './rubric.mjs';
 import {CLASSIFICATION_FIELDS} from './strategy.mjs';
+import {loadYC,orders,move} from './queue.mjs';
 const KEY = 'usageTapReviewState';
 let pending = Promise.resolve();
 chrome.sidePanel.setPanelBehavior({openPanelOnActionClick: true}).catch(console.error);
@@ -24,10 +25,16 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       return {ok: true, state};
     }
     let result;
-    if (message.type === 'add') result = mergeSites(state, message.sites);
+    if(message.type==='yc'){
+      const limit=message.limit===40?40:160;
+      result=loadYC(state,message.pack,limit);
+    } else if(message.type==='move') move(state,message.id,message.delta,message.filter);
+    else if (message.type === 'add') {result = mergeSites(state, message.sites);state.group='all';}
     else if (message.type === 'episode-prep') result = mergeEpisodePrep(state,validateEpisodePrep(message.prep));
     else if (message.type === 'restore') state = validateBackup(message.backup);
     else if (message.type === 'settings') {
+      if(orders.includes(message.order))state.order=message.order;
+      if(typeof message.group==='string')state.group=message.group;
       if (message.mode && RUBRICS[message.mode]) state.mode = message.mode;
       if ('title' in message) state.title = String(message.title).slice(0, 500);
       if ('selectedId' in message && state.sites.some(s => s.id === message.selectedId)) state.selectedId = message.selectedId;

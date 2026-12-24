@@ -1,5 +1,6 @@
+import {ordered} from './queue.mjs';
 import {RUBRICS, questionsFor} from './rubric.mjs';
-import {assess, parseSites, draftVerdict, escapeHTML as h,episodeSites,EPISODE_ROUTES,PREP_FORMAT} from './model.mjs';
+import {assess, parseSites, draftVerdict, escapeHTML as h,EPISODE_ROUTES,PREP_FORMAT} from './model.mjs';
 import {CLASSIFICATION_FIELDS, PRICING_MODELS, strategyLabel} from './strategy.mjs';
 const $ = s => document.querySelector(s);
 let state, dimension = 'acquire', mutationId = 0, saving = 0, lastSaveFailed = false, episodeFilter = 'all';
@@ -57,13 +58,18 @@ function renderQuestions() {
   $('#next-round').textContent = dimension === 'protect' ? 'Show verdict ↓' : `Next: ${dimension === 'acquire' ? 'Monetize' : 'Protect'} →`;
 }
 function render() {
+  episodeFilter=state.group||'all';
+  if(!ordered(state,episodeFilter).some(s=>s.id===state.selectedId)) episodeFilter='all';
+  $('#episode-filter').value=episodeFilter;
+  $('#sort').value=state.order||'rank';
+  if($('#queue-dialog').open)drawQueue();
   document.querySelectorAll('[data-mode]').forEach(button => button.classList.toggle('active',button.dataset.mode === state.mode));
   document.body.classList.toggle('camera',state.mode === 'camera');
   $('#camera-tools').hidden = state.mode !== 'camera'; $('#draft-box').hidden = true;
   $('#mode-description').textContent = `${RUBRICS[state.mode].time}. ${RUBRICS[state.mode].description}`;
   const site = selected(); $('#empty').hidden = !!site; $('#workspace').hidden = !site;
   if (!site) return;
-  const visible = episodeSites(state,episodeFilter);
+  const visible = ordered(state,episodeFilter);
   $('#company-select').innerHTML = visible.map((s, i) => `<option value="${s.id}"${s.id === site.id ? ' selected' : ''}>${i + 1}. ${h(s.name)}${s.reviews[state.mode].completed ? ' ✓' : ''}</option>`).join('');
   $('#company-name').textContent = site.name; $('#company-domain').textContent = new URL(site.url).hostname;
   $('#open-pricing').hidden = !site.pricingUrl;
@@ -71,14 +77,44 @@ function render() {
   document.querySelectorAll('[data-field]').forEach(el => el.value = review()[el.dataset.field]);
   labelHelp();
   $('#completed').checked = review().completed;
-  renderEpisodeBrief(); renderSummary(); renderQuestions();
+  renderEpisodeBrief();
+  if(site.ycRank && $('#episode-brief').dataset.site!==site.id) $('#episode-brief').open=true;
+  $('#episode-brief').dataset.site=site.id;
+  renderSummary(); renderQuestions();
 }
 async function navigate(url) {try {await writeChain.catch(() => {}); const win = await chrome.windows.getCurrent(); await send({type:'navigate',url,windowId:win.id});} catch(error) {toast(error.message);}}
 async function choose(id, open = true) {try {await mutate({type:'settings',selectedId:id}); render(); if (open) await navigate(selected().url);} catch {}}
-function showQueue() {
-  $('#queue-list').innerHTML = state.sites.map((s,i) => `<div class="queue-item"><span>${i + 1}. ${h(s.name)}<br><small class="muted">${h(new URL(s.url).hostname)} · ${EPISODE_ROUTES[s.prep?.route || 'unreviewed']}</small></span><button data-choose="${s.id}">Review ↗</button></div>`).join('');
-  $('#queue-dialog').showModal();
+$('#q-filter').innerHTML=$('#episode-filter').innerHTML;
+function drawQueue(){
+  $('#q-sort').value=state.order||'rank';
+  $('#q-filter').value=episodeFilter;
+  const sites=ordered(state,episodeFilter);
+  $('#yc-status').textContent=sites.length+' shown · '+sites.filter(s=>s.reviews[state.mode].completed).length+' completed · '+state.sites.length+' saved';
+  $('#queue-list').innerHTML=sites.map((s,i)=>`<div class="queue-item"><span>${i+1}. ${h(s.name)} ${s.reviews[state.mode].completed?'✓':''}<br><small class="muted">${s.ycRank?'YC #'+s.ycRank+' · '+h(s.prep?.labels?.billingUnit||''):h(new URL(s.url).hostname)}</small></span><button aria-label="Move up" data-move="-1" data-id="${s.id}" ${i?'':'disabled'}>↑</button><button aria-label="Move down" data-move="1" data-id="${s.id}" ${i===sites.length-1?'disabled':''}>↓</button><button data-choose="${s.id}">Review</button></div>`).join('');
 }
+function showQueue(){drawQueue();$('#queue-dialog').showModal();}
+async function loadGroup(limit,pack){
+  try{
+    if(!pack){
+      const loaded=state.sites.filter(s=>s.ycRank).map(s=>({...s.prep,priority:s.ycRank}));
+      if(loaded.length>=limit){
+        const group=limit===40?'top40':'yc';
+        await mutate({type:'settings',group,order:'rank',selectedId:state.sites.find(s=>s.ycRank===1).id});
+        render();$('#queue-list').scrollTop=0;return;
+      }
+      else {
+        const response=await fetch('yc-local.json');
+        if(!response.ok)throw Error('Import your ranked yc-local.json research pack under Other imports first.');
+        pack=await response.json();
+      }
+    }
+    await mutate({type:'yc',limit,pack});render();
+    $('#queue-list').scrollTop=0;
+  }catch(e){$('#yc-status').textContent=e.message;toast(e.message);}
+}
+$('#yc40').onclick=()=>loadGroup(40);
+$('#yc160').onclick=()=>loadGroup(160);
+$('#sort').onchange=$('#q-sort').onchange=async e=>{await mutate({type:'settings',order:e.target.value});render()};
 async function add(text) {const sites = parseSites(text); const result = await mutate({type:'add',sites}); state = result.state; $('#import-status').textContent = `${result.added} added; ${sites.length - result.added} duplicates skipped.`; render();}
 $('#manage').onclick = showQueue; $('#empty-add').onclick = showQueue; $('#close-queue').onclick = () => $('#queue-dialog').close();
 $('#add-list').onclick = async () => {try {await add($('#website-list').value); $('#website-list').value = '';} catch(e) {$('#import-status').textContent = e.message;}};
@@ -95,6 +131,7 @@ $('#import-file').onchange = async event => {
     const text = await file.text();
     if (file.name.toLowerCase().endsWith('.json')) {
       const data = JSON.parse(text);
+      if(data.format===PREP_FORMAT && data.rankedYC){await loadGroup(data.records.length,data);return;}
       if (data.format === PREP_FORMAT) {await importPrep(data);return;}
       const {validateBackup} = await import('./model.mjs'); const clean = validateBackup(data);
       if (!confirm(`Restore ${clean.sites.length} companies? This replaces this extension’s current reviews. Export a JSON backup first if you need to keep them.`)) return;
@@ -102,15 +139,19 @@ $('#import-file').onchange = async event => {
     } else await add(text);
   } catch(e) {$('#import-status').textContent = e.message;} finally {event.target.value = '';}
 };
-$('#queue-list').onclick = event => {const button = event.target.closest('[data-choose]'); if (button) {episodeFilter='all';$('#episode-filter').value='all';$('#queue-dialog').close(); choose(button.dataset.choose);}};
+$('#queue-list').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.move){await mutate({type:'move',filter:episodeFilter,id:b.dataset.id,delta:Number(b.dataset.move)});render();}
+  if(b.dataset.choose){$('#queue-dialog').close();choose(b.dataset.choose);}
+};
 $('#company-select').onchange = event => choose(event.target.value);
-$('#previous').onclick = () => {const sites=episodeSites(state,episodeFilter);const index = sites.findIndex(s => s.id === state.selectedId); if (index > 0) choose(sites[index - 1].id);};
-$('#next').onclick = () => {const sites=episodeSites(state,episodeFilter);const index = sites.findIndex(s => s.id === state.selectedId); if (index < sites.length - 1) choose(sites[index + 1].id);};
-$('#episode-filter').onchange = async event => {
-  const requested=event.target.value;const sites=episodeSites(state,requested);
+$('#previous').onclick = () => {const sites=ordered(state,episodeFilter);const index = sites.findIndex(s => s.id === state.selectedId); if (index > 0) choose(sites[index - 1].id);};
+$('#next').onclick = () => {const sites=ordered(state,episodeFilter);const index = sites.findIndex(s => s.id === state.selectedId); if (index < sites.length - 1) choose(sites[index + 1].id);};
+$('#q-filter').onchange = $('#episode-filter').onchange = async event => {
+  const requested=event.target.value;const sites=ordered(state,requested);
   if (!sites.length) {event.target.value=episodeFilter;toast('No websites in that group yet. Load the researched briefs or review the full queue.');return;}
-  episodeFilter=requested;
-  if (!sites.some(s => s.id === state.selectedId)) await choose(sites[0].id);
+  await mutate({type:'settings',group:requested});episodeFilter=requested;
+  if (!sites.some(s => s.id === state.selectedId)) await choose(sites[0].id,false);
   else render();
 };
 $('#open-site').onclick = () => navigate(selected().url); $('#open-pricing').onclick = () => navigate(selected().pricingUrl);
@@ -147,5 +188,10 @@ document.querySelectorAll('[data-field]').forEach(el => el.oninput = () => {
   review()[el.dataset.field] = el.value; delete review().classificationSources[el.dataset.field]; labelHelp();
   mutate({type:'update',id:selected().id,mode:state.mode,field:el.dataset.field,value:el.value}).catch(() => {});
 });
-$('#completed').onchange = () => {review().completed = $('#completed').checked; mutate({type:'update',id:selected().id,mode:state.mode,field:'completed',value:$('#completed').checked}).catch(() => {});};
-try {state = (await send({type:'load'})).state; render(); saveLabel();} catch(error) {toast(error.message); $('#save-status').textContent = 'Unable to load';}
+$('#completed').onchange = () => {review().completed = $('#completed').checked; mutate({type:'update',id:selected().id,mode:state.mode,field:'completed',value:$('#completed').checked}).then(()=>{if(state.order==='pending')render()}).catch(() => {});};
+try {state = (await send({type:'load'})).state;
+if(!state.sites.some(s=>s.ycRank) && location.pathname.endsWith('sidepanel.html')){
+  const pack=await fetch('yc-local.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  if(pack)await loadGroup(160,pack);
+}
+render(); saveLabel();} catch(error) {toast(error.message); $('#save-status').textContent = 'Unable to load';}
